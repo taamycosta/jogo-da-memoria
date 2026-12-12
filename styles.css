@@ -1,0 +1,26 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #e5f5e8; text-align: center;
+  color: #24543b;
+}
+.tabuleiro {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 10px; max-width: 440px; margin: 20px auto;
+  perspective: 900px;
+}
+.carta {
+  height: 95px; position: relative; border: 0;
+  background: transparent; cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform .4s;
+}
+.carta.virada { transform: rotateY(180deg); }
+.face, .verso {
+  position: absolute; inset: 0; border-radius: 10px;
+  display: grid; place-items: center;
+  backface-visibility: hidden; font-size: 36px;
+}
+.verso { background: #39865b; color: white; }
+.face { background: #fff4d5; transform: rotateY(180deg); }
+.carta.par .face { background: #b8e6bd; }
+#reiniciar { padding: 10px 20px; cursor: pointer; }
